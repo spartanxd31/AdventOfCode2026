@@ -1,48 +1,71 @@
+from ast import pattern
 from collections import Counter
 def Part1(filename):
     ans = 0
     with open(filename, 'r') as file:
         for line in file:
+            done = 0
             line = line.strip('\n')
             collect = dict(Counter(line))
+            if '?' in collect:
+                collect.pop('?')
+            pattern_len = len(collect)
+            if not collect:
+                done = 1
+            while(not done):
+                list =[[] for _ in range(pattern_len)]
+                for a in range(pattern_len):
+                    for index in range(a,len(line), pattern_len):
+                        if index < len(line) and line[index] != '?':
+                            list[a].append(line[index])
 
-           #I think the hardest thing for me is to quanitfy when the puzzle is solved
-           # The total number of required instructions is the goal
-           # I could go thorugh all possible combinations
-           # I don't know how to get from I have the known colors to use for the pattern and then figuring out the pattern based on the missing colors.
+             # Check if ANY bucket has more than 1 unique character
+                if any(len(Counter(item)) > 1 for item in list):
+                    pattern_len += 1
+                else:
+                    done = pattern_len
+                    break
+            ans += done
 
-#             #Could do this and try to find a smart way
-#             if '?' not in collect:
-#                 ans += len(collect)
-#             #only illegal colors
-#             elif (len(collect) == 1) and ('?' in collect):
-#                 ans =+ 1
-#             #Contains illegal color
-#             #This is the main case. Problem is that it looks like we will need to find some sub strings to reproduce some pattern
-#             else:
-#                 sub_strings = [c for c in line.split('?') if c]
-#                 char = list(line)
-#                 while('?' in char):
-#                     char.remove('?')
-#                 print(f"char {char}")
-#
-#
-#
-#
-#                 #now that we have the sub strings. the easiest way to make a pattern is to find how many spaces are before
-#                 print(f"collect: {collect}  ,line {line}, Substring:")
-#                 #should I do these as substrings or chars? Might be easier to do theses as chars
-#                 print(sub_strings)
-#
+        print(ans)
 
 
 def Part2(filename):
-    with open(filename, 'r') as file:
-        for line in file:
-            print(line)
+        ans = 0
+        with open(filename, 'r') as file:
+            barcode = ""
+            done = 0
+            for line in file:
+                line = line.strip('\n')
+                barcode += line
+            collect = dict(Counter(barcode))
+            if '?' in collect:
+                collect.pop('?')
+            pattern_len = len(collect)
+            if not collect:
+                done = 1
+            while(not done):
+                list =[[] for _ in range(pattern_len)]
+                for a in range(pattern_len):
+                    for index in range(a,len(barcode), pattern_len):
+                        if index < len(barcode) and barcode[index] != '?':
+                            list[a].append(barcode[index])
+
+                # Check if ANY bucket has more than 1 unique character
+                if any(len(Counter(item)) > 1 for item in list):
+                    pattern_len += 1
+                else:
+                    done = pattern_len
+                    break
+            ans += done
+
+        print(ans)
+
+
+
 def main():
-    Part1("data/example4.txt")
-    # Part2("data/data3.txt")
+    Part1("data/data4.txt")
+    Part2("data/data4.txt")
 
 if __name__ == "__main__":
     main()
